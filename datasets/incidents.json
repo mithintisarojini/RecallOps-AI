@@ -1,0 +1,82 @@
+﻿[
+  {
+    "title": "Database connection pool exhausted",
+    "service": "Payment API",
+    "environment": "Production simulation",
+    "error_logs": "ERROR: Database connection pool exhausted",
+    "description": "Synthetic incident: Payment requests failing.",
+    "actual_root_cause": "Database connections were not closed after requests.",
+    "successful_fix": "Fixed connection leaks using context managers and proper connection cleanup.",
+    "failed_attempts": "Restarting the application provided only temporary relief."
+  },
+  {
+    "title": "Redis cache memory exhaustion",
+    "service": "Cache Service",
+    "environment": "Production simulation",
+    "error_logs": "OOM command not allowed when used memory exceeds maxmemory",
+    "description": "Synthetic incident: Cache writes are failing.",
+    "actual_root_cause": "Cache keys were created without expiration policies.",
+    "successful_fix": "Configured appropriate TTL values and a suitable cache eviction policy.",
+    "failed_attempts": "Increasing memory without addressing missing expiration policies."
+  },
+  {
+    "title": "API gateway timeout",
+    "service": "API Gateway",
+    "environment": "Production simulation",
+    "error_logs": "HTTP 504 Gateway Timeout",
+    "description": "Synthetic incident: Gateway requests are timing out.",
+    "actual_root_cause": "Slow database queries in the upstream service.",
+    "successful_fix": "Optimized slow queries and added appropriate database indexes.",
+    "failed_attempts": "Increasing gateway timeout without fixing slow queries."
+  },
+  {
+    "title": "Authentication token failure",
+    "service": "Authentication Service",
+    "environment": "Production simulation",
+    "error_logs": "JWT validation failed: token expired",
+    "description": "Synthetic incident: Valid users cannot access the application.",
+    "actual_root_cause": "Token refresh mechanism was not functioning correctly.",
+    "successful_fix": "Corrected token refresh logic and validated server clock synchronization.",
+    "failed_attempts": "Repeated login attempts without repairing token refresh."
+  },
+  {
+    "title": "Application memory leak",
+    "service": "Order Service",
+    "environment": "Production simulation",
+    "error_logs": "OutOfMemoryError: Java heap space",
+    "description": "Synthetic incident: Application memory usage grows continuously.",
+    "actual_root_cause": "Unbounded in-memory collection retaining unused objects.",
+    "successful_fix": "Removed unnecessary object references and bounded collection growth.",
+    "failed_attempts": "Increasing heap size without resolving the memory leak."
+  },
+  {
+    "title": "Disk storage exhausted",
+    "service": "Logging Service",
+    "environment": "Production simulation",
+    "error_logs": "ENOSPC: No space left on device",
+    "description": "Synthetic incident: Application cannot write logs.",
+    "actual_root_cause": "Log rotation and retention policies were missing.",
+    "successful_fix": "Archived old logs safely and configured automatic log rotation.",
+    "failed_attempts": "Restarting the logging service without freeing storage."
+  },
+  {
+    "title": "Message queue backlog",
+    "service": "Notification Service",
+    "environment": "Production simulation",
+    "error_logs": "Consumer lag threshold exceeded",
+    "description": "Synthetic incident: Notifications are delayed.",
+    "actual_root_cause": "Consumer processing capacity was insufficient for incoming traffic.",
+    "successful_fix": "Optimized consumer processing and scaled workers after measuring throughput.",
+    "failed_attempts": "Restarting the message broker without addressing consumer capacity."
+  },
+  {
+    "title": "DNS resolution failure",
+    "service": "Network Service",
+    "environment": "Production simulation",
+    "error_logs": "Temporary failure in name resolution",
+    "description": "Synthetic incident: Internal services cannot communicate.",
+    "actual_root_cause": "Incorrect DNS resolver configuration.",
+    "successful_fix": "Corrected resolver configuration and verified service name resolution.",
+    "failed_attempts": "Restarting application containers without fixing DNS configuration."
+  }
+]

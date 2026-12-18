@@ -1,0 +1,22 @@
+﻿.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-shm
+*.db-wal
+node_modules/
+dist/
+.vscode/
+
+# Additional exclusions
+*.bak
+*.log
+*.sqlite
+*.sqlite3
+*.db-*
+venv/
+.DS_Store
+Thumbs.db
